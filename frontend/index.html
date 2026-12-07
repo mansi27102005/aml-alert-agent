@@ -36,9 +36,16 @@
             surface: {
               light: '#F8FAFC',
               card: '#FFFFFF',
-              dark: '#0B0F0E',
-              darkCard: '#121816',
-              darkSub: '#171F1C',
+            },
+            brand: {
+              950: '#060B14',
+              900: '#0A1120',
+              850: '#0E172B',
+              800: '#142038',
+              700: '#1E2E4E',
+              600: '#2A3F68',
+              accent: '#38BDF8',
+              blue: '#3B82F6',
             }
           }
         }
@@ -69,7 +76,7 @@
       border-radius: 9999px;
     }
     html.dark ::-webkit-scrollbar-thumb {
-      background: #2A3632;
+      background: #1E2E4E;
     }
     .citation-pill {
       font-family: 'JetBrains Mono', monospace;
@@ -90,7 +97,7 @@
       padding: 6px 10px;
     }
     html.dark .prose th, html.dark .prose td {
-      border-color: #24302C;
+      border-color: rgba(42, 63, 104, 0.6);
     }
     .prose th {
       background: #F1F5F9;
@@ -99,7 +106,7 @@
       font-weight: 600;
     }
     html.dark .prose th {
-      background: #171F1C;
+      background: #0E172B;
       color: #94A3B8;
     }
     .prose h1, .prose h2, .prose h3 {
@@ -112,11 +119,11 @@
       margin: 14px 0;
     }
     html.dark .prose hr {
-      border-color: #24302C;
+      border-color: rgba(42, 63, 104, 0.6);
     }
   </style>
 </head>
-<body class="min-h-screen antialiased bg-surface-light text-slate-900 dark:bg-surface-dark dark:text-slate-100 selection:bg-emerald-200 selection:text-emerald-950 dark:selection:bg-emerald-900 dark:selection:text-emerald-100">
+<body class="min-h-screen antialiased bg-surface-light text-slate-900 dark:bg-[#070D18] dark:text-slate-100 selection:bg-emerald-200 selection:text-emerald-950 dark:selection:bg-brand-accent dark:selection:text-brand-950">
   <div id="root"></div>
 
   <script type="text/babel">
@@ -188,7 +195,7 @@
     };
 
     // Shared minimalist card class
-    const CARD = "bg-surface-card dark:bg-surface-darkCard border border-slate-200 dark:border-[#222D29] rounded-xl";
+    const CARD = "bg-surface-card dark:bg-brand-850/90 border border-slate-200 dark:border-brand-700/60 rounded-xl";
 
     // ============================================================
     // APPLICATION ROOT
@@ -404,11 +411,11 @@
       return (
         <div className="flex flex-col min-h-screen">
           {/* MINIMALIST HEADER */}
-          <header className="sticky top-0 z-50 border-b border-slate-200 dark:border-[#222D29] bg-white/95 dark:bg-[#0B0F0E]/95 backdrop-blur-sm px-6 py-3">
+          <header className="sticky top-0 z-50 border-b border-slate-200 dark:border-brand-700/60 bg-white/95 dark:bg-brand-900/90 backdrop-blur-sm px-6 py-3">
             <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
               {/* Brand */}
               <div className="flex items-center space-x-2.5">
-                <div className="h-8 w-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center">
+                <div className="h-8 w-8 rounded-lg bg-emerald-600 dark:bg-brand-blue text-white flex items-center justify-center">
                   <Icon.Shield className="w-4 h-4" />
                 </div>
                 <div>
@@ -422,7 +429,7 @@
               </div>
 
               {/* Navigation */}
-              <nav className="flex items-center space-x-1 bg-slate-100 dark:bg-[#171F1C] p-1 rounded-lg border border-slate-200/80 dark:border-[#222D29]">
+              <nav className="flex items-center space-x-1 bg-slate-100 dark:bg-brand-850 p-1 rounded-lg border border-slate-200/80 dark:border-brand-700/50">
                 {[
                   { key: 'queue', label: 'Alert Inbox', count: alerts.length },
                   { key: 'workbench', label: 'Workbench', dot: !!currentState },
@@ -433,18 +440,18 @@
                     onClick={() => setActiveTab(tab.key)}
                     className={`px-3.5 py-1.5 rounded-md text-xs font-medium transition flex items-center space-x-1.5 ${
                       activeTab === tab.key
-                        ? 'bg-white dark:bg-[#121816] text-emerald-700 dark:text-emerald-400 shadow-sm border border-slate-200/60 dark:border-[#2A3732]'
+                        ? 'bg-white dark:bg-brand-blue text-emerald-700 dark:text-white shadow-sm border border-slate-200/60 dark:border-brand-blue'
                         : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
                     }`}
                   >
                     <span>{tab.label}</span>
                     {typeof tab.count === 'number' && (
-                      <span className="px-1.5 py-0.2 rounded text-[10px] font-mono bg-slate-200/70 dark:bg-[#222D29] text-slate-600 dark:text-slate-300">
+                      <span className="px-1.5 py-0.2 rounded text-[10px] font-mono bg-slate-200/70 dark:bg-brand-950/60 text-slate-600 dark:text-slate-200">
                         {tab.count}
                       </span>
                     )}
                     {tab.dot && (
-                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 dark:bg-brand-accent"></span>
                     )}
                   </button>
                 ))}
@@ -455,13 +462,13 @@
                 <button
                   onClick={toggleTheme}
                   title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-                  className="p-2 rounded-lg border border-slate-200 dark:border-[#222D29] bg-white dark:bg-[#121816] text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-[#171F1C] transition flex items-center space-x-1.5 text-xs font-medium"
+                  className="p-2 rounded-lg border border-slate-200 dark:border-brand-700/60 bg-white dark:bg-brand-850 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-brand-800 transition flex items-center space-x-1.5 text-xs font-medium"
                 >
                   {theme === 'dark' ? <Icon.Sun className="w-3.5 h-3.5" /> : <Icon.Moon className="w-3.5 h-3.5" />}
                   <span className="hidden sm:inline">{theme === 'dark' ? 'Light' : 'Dark'}</span>
                 </button>
 
-                <div className="flex items-center space-x-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-[#222D29] bg-white dark:bg-[#121816] text-xs">
+                <div className="flex items-center space-x-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-brand-700/60 bg-white dark:bg-brand-850 text-xs">
                   <span className={`h-2 w-2 rounded-full ${
                     apiHealthy === true ? 'bg-emerald-500' : apiHealthy === false ? 'bg-rose-500' : 'bg-amber-400'
                   }`}></span>
@@ -524,7 +531,7 @@
           </main>
 
           {/* FOOTER */}
-          <footer className="border-t border-slate-200 dark:border-[#222D29] px-6 py-3 text-[11px] text-slate-500 dark:text-slate-400">
+          <footer className="border-t border-slate-200 dark:border-brand-800/80 dark:bg-brand-950/90 px-6 py-3 text-[11px] text-slate-500 dark:text-slate-400">
             <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
               <span>FinCEN BSA & SR 11-7 Grounded Investigation Workflow</span>
               <span>AML Alert Investigator v1.0</span>
@@ -588,7 +595,7 @@
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Filter by Alert ID, Customer, or Scenario..."
-                className="w-full bg-slate-50 dark:bg-[#171F1C] border border-slate-200 dark:border-[#222D29] rounded-lg pl-8 pr-7 py-1.5 text-xs text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-emerald-600 dark:focus:border-emerald-500 transition"
+                className="w-full bg-slate-50 dark:bg-brand-900 border border-slate-200 dark:border-brand-700/60 rounded-lg pl-8 pr-7 py-1.5 text-xs text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-emerald-600 dark:focus:border-brand-accent transition"
               />
               {searchQuery && (
                 <button
@@ -612,8 +619,8 @@
                   onClick={() => setTypologyFilter(t.key)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition ${
                     typologyFilter === t.key
-                      ? 'bg-emerald-600 text-white'
-                      : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#171F1C]'
+                      ? 'bg-emerald-600 dark:bg-brand-blue text-white'
+                      : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-brand-800'
                   }`}
                 >
                   {t.label}
@@ -626,7 +633,7 @@
           <div className={`${CARD} overflow-hidden`}>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-slate-50 dark:bg-[#171F1C] border-b border-slate-200 dark:border-[#222D29] text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+                <thead className="bg-slate-50 dark:bg-brand-900 border-b border-slate-200 dark:border-brand-700/60 text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                   <tr>
                     <th className="px-4 py-3">Alert ID</th>
                     <th className="px-4 py-3">Typology</th>
@@ -638,7 +645,7 @@
                     <th className="px-4 py-3 text-right">Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-[#1D2723]">
+                <tbody className="divide-y divide-slate-100 dark:divide-brand-800/70">
                   {loading ? (
                     <tr>
                       <td colSpan="8" className="px-4 py-10 text-center text-slate-500 dark:text-slate-400">
@@ -658,12 +665,12 @@
                       const sessionRecord = sessionHistory[alert.alert_id];
 
                       return (
-                        <tr key={alert.alert_id} className="hover:bg-slate-50/80 dark:hover:bg-[#171F1C]/60 transition">
-                          <td className="px-4 py-3 font-mono font-semibold text-emerald-700 dark:text-emerald-400">
+                        <tr key={alert.alert_id} className="hover:bg-slate-50/80 dark:hover:bg-brand-800/40 transition">
+                          <td className="px-4 py-3 font-mono font-semibold text-emerald-700 dark:text-brand-accent">
                             {alert.alert_id}
                           </td>
                           <td className="px-4 py-3">
-                            <span className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 dark:bg-[#171F1C] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-[#2A3732]">
+                            <span className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 dark:bg-brand-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-brand-700/60">
                               {alert.alert_type.replace(/_/g, ' ')}
                             </span>
                           </td>
@@ -697,7 +704,7 @@
                           <td className="px-4 py-3 text-right">
                             <button
                               onClick={() => onSelectAlert(alert)}
-                              className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-medium transition inline-flex items-center space-x-1 text-xs"
+                              className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 dark:bg-brand-blue dark:hover:bg-blue-600 text-white font-medium transition inline-flex items-center space-x-1 text-xs"
                             >
                               <span>Investigate</span>
                               <Icon.ArrowRight className="w-3 h-3" />
@@ -837,7 +844,7 @@
                 value={inputAlertId}
                 onChange={(e) => setInputAlertId(e.target.value.toUpperCase())}
                 placeholder="e.g. ALT-STR-001"
-                className="w-44 sm:w-56 bg-slate-50 dark:bg-[#171F1C] border border-slate-200 dark:border-[#222D29] rounded-lg px-3 py-1.5 text-xs text-slate-900 dark:text-slate-100 font-mono uppercase focus:outline-none focus:border-emerald-600 dark:focus:border-emerald-500 transition"
+                className="w-44 sm:w-56 bg-slate-50 dark:bg-brand-900 border border-slate-200 dark:border-brand-700/60 rounded-lg px-3 py-1.5 text-xs text-slate-900 dark:text-slate-100 font-mono uppercase focus:outline-none focus:border-emerald-600 dark:focus:border-brand-accent transition"
               />
               <datalist id="alert-id-suggestions">
                 {alerts.map(a => (
@@ -847,7 +854,7 @@
               <button
                 type="submit"
                 disabled={!inputAlertId.trim() || isInvestigating}
-                className="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white text-xs font-medium transition whitespace-nowrap"
+                className="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 dark:bg-brand-blue dark:hover:bg-blue-600 disabled:opacity-50 text-white text-xs font-medium transition whitespace-nowrap"
               >
                 {isInvestigating ? 'Running...' : 'Open Case'}
               </button>
@@ -861,7 +868,7 @@
                   const found = alerts.find(a => a.alert_id === e.target.value);
                   if (found) onTriggerInvestigate(found);
                 }}
-                className="flex-1 md:w-64 bg-slate-50 dark:bg-[#171F1C] border border-slate-200 dark:border-[#222D29] rounded-lg px-3 py-1.5 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600"
+                className="flex-1 md:w-64 bg-slate-50 dark:bg-brand-900 border border-slate-200 dark:border-brand-700/60 rounded-lg px-3 py-1.5 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600 dark:focus:border-brand-accent"
               >
                 <option value="">Choose from {alerts.length} alerts...</option>
                 {alerts.map(a => (
@@ -876,7 +883,7 @@
           {/* LOADING STATE */}
           {isInvestigating && (
             <div className={`${CARD} p-10 text-center space-y-3`}>
-              <div className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 animate-spin">
+              <div className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-emerald-50 dark:bg-brand-blue/20 text-emerald-600 dark:text-brand-accent animate-spin">
                 <Icon.Refresh className="w-5 h-5" />
               </div>
               <div className="text-sm font-semibold text-slate-900 dark:text-slate-100">
@@ -899,7 +906,7 @@
                       <h2 className="text-lg font-semibold font-mono text-slate-900 dark:text-slate-100">
                         {state.alert_id}
                       </h2>
-                      <span className="px-2.5 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 dark:bg-[#171F1C] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-[#2A3732]">
+                      <span className="px-2.5 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 dark:bg-brand-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-brand-700/60">
                         {state.alert_type?.replace(/_/g, ' ')}
                       </span>
                       <span className={`px-2.5 py-0.5 rounded-md text-[11px] font-medium border ${
@@ -916,7 +923,7 @@
                           ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/60'
                           : state.status === 'ESCALATED'
                           ? 'bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800/60'
-                          : 'bg-slate-100 dark:bg-[#171F1C] text-slate-700 dark:text-slate-300 border-slate-200 dark:border-[#2A3732]'
+                          : 'bg-slate-100 dark:bg-brand-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-brand-700/60'
                       }`}>
                         {state.status}
                       </span>
@@ -924,7 +931,7 @@
                     <p className="text-xs text-slate-500 dark:text-slate-400">
                       Customer <span className="font-mono text-slate-700 dark:text-slate-300">{state.customer_id}</span>
                       {state.final_disposition && (
-                        <span> • Disposition: <span className="font-mono font-medium text-emerald-700 dark:text-emerald-400">{state.final_disposition}</span></span>
+                        <span> • Disposition: <span className="font-mono font-medium text-emerald-700 dark:text-brand-accent">{state.final_disposition}</span></span>
                       )}
                     </p>
                   </div>
@@ -932,14 +939,14 @@
                   <div className="flex items-center space-x-2">
                     <button
                       onClick={handleDownloadSarJson}
-                      className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-[#222D29] bg-white dark:bg-[#171F1C] hover:bg-slate-50 dark:hover:bg-[#1E2925] text-xs font-medium text-slate-700 dark:text-slate-200 inline-flex items-center space-x-1.5 transition"
+                      className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-brand-700/60 bg-white dark:bg-brand-900 hover:bg-slate-50 dark:hover:bg-brand-800 text-xs font-medium text-slate-700 dark:text-slate-200 inline-flex items-center space-x-1.5 transition"
                     >
                       <Icon.Download />
                       <span>SAR JSON</span>
                     </button>
                     <button
                       onClick={handleDownloadSummaryMd}
-                      className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-[#222D29] bg-white dark:bg-[#171F1C] hover:bg-slate-50 dark:hover:bg-[#1E2925] text-xs font-medium text-slate-700 dark:text-slate-200 inline-flex items-center space-x-1.5 transition"
+                      className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-brand-700/60 bg-white dark:bg-brand-900 hover:bg-slate-50 dark:hover:bg-brand-800 text-xs font-medium text-slate-700 dark:text-slate-200 inline-flex items-center space-x-1.5 transition"
                     >
                       <Icon.Download />
                       <span>Summary MD</span>
@@ -948,13 +955,13 @@
                 </div>
 
                 {/* COMPACT 1-LINE PIPELINE STRIP */}
-                <div className="pt-3 border-t border-slate-100 dark:border-[#1D2723] flex items-center gap-1.5 overflow-x-auto">
+                <div className="pt-3 border-t border-slate-100 dark:border-brand-800/70 flex items-center gap-1.5 overflow-x-auto">
                   {pipelineSteps.map((step, i) => (
                     <div key={i} className="flex items-center flex-shrink-0">
                       <div className={`px-2.5 py-1 rounded-md text-[11px] font-medium flex items-center space-x-1 border ${
                         step.done
                           ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800/50 text-emerald-700 dark:text-emerald-300'
-                          : 'bg-slate-50 dark:bg-[#171F1C] border-slate-200 dark:border-[#222D29] text-slate-400 dark:text-slate-500'
+                          : 'bg-slate-50 dark:bg-brand-900 border-slate-200 dark:border-brand-700/60 text-slate-400 dark:text-slate-500'
                       }`}>
                         {step.done && <Icon.Check className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />}
                         <span>{step.name}</span>
@@ -971,7 +978,7 @@
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
                 {/* LEFT COLUMN: TABBED EVIDENCE PANEL */}
                 <div className={`lg:col-span-5 ${CARD} overflow-hidden`}>
-                  <div className="px-4 pt-3 border-b border-slate-200 dark:border-[#222D29] flex items-center justify-between bg-slate-50/50 dark:bg-[#171F1C]/50">
+                  <div className="px-4 pt-3 border-b border-slate-200 dark:border-brand-700/60 flex items-center justify-between bg-slate-50/50 dark:bg-brand-900/60">
                     <div className="flex space-x-4 text-xs font-medium">
                       {[
                         { key: 'overview', label: 'Profile & Watchlist' },
@@ -983,7 +990,7 @@
                           onClick={() => setEvidenceTab(t.key)}
                           className={`pb-2.5 border-b-2 transition ${
                             evidenceTab === t.key
-                              ? 'border-emerald-600 dark:border-emerald-500 text-emerald-700 dark:text-emerald-400'
+                              ? 'border-emerald-600 dark:border-brand-accent text-emerald-700 dark:text-brand-accent'
                               : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
                           }`}
                         >
@@ -1005,7 +1012,7 @@
                             </span>
                           </div>
                           {state.evidence?.customer_profile?.data ? (
-                            <div className="grid grid-cols-2 gap-3 p-3 rounded-lg bg-slate-50 dark:bg-[#171F1C] border border-slate-100 dark:border-[#222D29]">
+                            <div className="grid grid-cols-2 gap-3 p-3 rounded-lg bg-slate-50 dark:bg-brand-900 border border-slate-100 dark:border-brand-700/60">
                               <div>
                                 <div className="text-slate-400 text-[11px]">Full Name</div>
                                 <div className="font-medium text-slate-900 dark:text-slate-100 mt-0.5">
@@ -1036,7 +1043,7 @@
                           )}
                           <div className="flex flex-wrap gap-1">
                             {(state.evidence?.customer_profile?.source_ids || []).map(s => (
-                              <span key={s} className="citation-pill bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/60 text-emerald-700 dark:text-emerald-300">
+                              <span key={s} className="citation-pill bg-emerald-50 dark:bg-sky-500/15 border border-emerald-200 dark:border-sky-400/35 text-emerald-700 dark:text-sky-300">
                                 {s}
                               </span>
                             ))}
@@ -1044,7 +1051,7 @@
                         </div>
 
                         {/* WATCHLIST SCREENING */}
-                        <div className="pt-4 border-t border-slate-100 dark:border-[#1D2723] space-y-2.5">
+                        <div className="pt-4 border-t border-slate-100 dark:border-brand-800/70 space-y-2.5">
                           <div className="flex items-center justify-between">
                             <span className="font-semibold text-slate-900 dark:text-slate-100">Watchlist Screening (OFAC / PEP)</span>
                             <span className="text-[11px] font-mono text-emerald-700 dark:text-emerald-400">
@@ -1052,7 +1059,7 @@
                             </span>
                           </div>
                           {state.evidence?.watchlist?.data ? (
-                            <div className="p-3 rounded-lg bg-slate-50 dark:bg-[#171F1C] border border-slate-100 dark:border-[#222D29] space-y-1.5">
+                            <div className="p-3 rounded-lg bg-slate-50 dark:bg-brand-900 border border-slate-100 dark:border-brand-700/60 space-y-1.5">
                               <div className="flex justify-between">
                                 <span className="text-slate-500 dark:text-slate-400">Result</span>
                                 <span className={`font-semibold ${
@@ -1075,7 +1082,7 @@
                           )}
                           <div className="flex flex-wrap gap-1">
                             {(state.evidence?.watchlist?.source_ids || []).map(s => (
-                              <span key={s} className="citation-pill bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/60 text-emerald-700 dark:text-emerald-300">
+                              <span key={s} className="citation-pill bg-emerald-50 dark:bg-sky-500/15 border border-emerald-200 dark:border-sky-400/35 text-emerald-700 dark:text-sky-300">
                                 {s}
                               </span>
                             ))}
@@ -1087,9 +1094,9 @@
                     {evidenceTab === 'transactions' && (
                       <div className="space-y-2.5 text-xs">
                         {txRecords.length > 0 ? txRecords.map((tx, i) => (
-                          <div key={i} className="p-3 rounded-lg bg-slate-50 dark:bg-[#171F1C] border border-slate-200/70 dark:border-[#222D29] space-y-1">
+                          <div key={i} className="p-3 rounded-lg bg-slate-50 dark:bg-brand-900 border border-slate-200/70 dark:border-brand-700/60 space-y-1">
                             <div className="flex items-center justify-between">
-                              <span className="font-mono font-semibold text-emerald-700 dark:text-emerald-400">
+                              <span className="font-mono font-semibold text-emerald-700 dark:text-brand-accent">
                                 {tx.transaction_id || tx.tx_id}
                               </span>
                               <span className="font-semibold text-slate-900 dark:text-slate-100">
@@ -1100,7 +1107,7 @@
                               {tx.transaction_type} • {tx.channel} • {tx.date}
                             </div>
                             {tx.memo && (
-                              <div className="mt-1 text-[11px] text-slate-600 dark:text-slate-300 italic bg-white dark:bg-[#121816] p-1.5 rounded border border-slate-200/60 dark:border-[#222D29]">
+                              <div className="mt-1 text-[11px] text-slate-600 dark:text-slate-300 italic bg-white dark:bg-brand-950/80 p-1.5 rounded border border-slate-200/60 dark:border-brand-700/60">
                                 Memo: "{tx.memo}"
                               </div>
                             )}
@@ -1114,9 +1121,9 @@
                     {evidenceTab === 'policies' && (
                       <div className="space-y-2.5 text-xs">
                         {policyChunks.length > 0 ? policyChunks.map((p, idx) => (
-                          <div key={idx} className="p-3 rounded-lg bg-slate-50 dark:bg-[#171F1C] border border-slate-200/70 dark:border-[#222D29] space-y-1.5">
+                          <div key={idx} className="p-3 rounded-lg bg-slate-50 dark:bg-brand-900 border border-slate-200/70 dark:border-brand-700/60 space-y-1.5">
                             <div className="flex items-center justify-between gap-2">
-                              <span className="citation-pill bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/60 text-emerald-700 dark:text-emerald-300">
+                              <span className="citation-pill bg-emerald-50 dark:bg-sky-500/15 border border-emerald-200 dark:border-sky-400/35 text-emerald-700 dark:text-sky-300">
                                 {p.source_id || p.id || `POL_${idx}`}
                               </span>
                               <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate">
@@ -1139,13 +1146,13 @@
                 <div className="lg:col-span-7 space-y-5">
                   {/* NARRATIVE & VERIFICATION TABS */}
                   <div className={`${CARD} overflow-hidden`}>
-                    <div className="px-4 pt-3 border-b border-slate-200 dark:border-[#222D29] flex flex-wrap items-center justify-between gap-2 bg-slate-50/50 dark:bg-[#171F1C]/50">
+                    <div className="px-4 pt-3 border-b border-slate-200 dark:border-brand-700/60 flex flex-wrap items-center justify-between gap-2 bg-slate-50/50 dark:bg-brand-900/60">
                       <div className="flex space-x-4 text-xs font-medium">
                         <button
                           onClick={() => setReviewTab('narrative')}
                           className={`pb-2.5 border-b-2 transition ${
                             reviewTab === 'narrative'
-                              ? 'border-emerald-600 dark:border-emerald-500 text-emerald-700 dark:text-emerald-400'
+                              ? 'border-emerald-600 dark:border-brand-accent text-emerald-700 dark:text-brand-accent'
                               : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
                           }`}
                         >
@@ -1155,7 +1162,7 @@
                           onClick={() => setReviewTab('claims')}
                           className={`pb-2.5 border-b-2 transition flex items-center space-x-1.5 ${
                             reviewTab === 'claims'
-                              ? 'border-emerald-600 dark:border-emerald-500 text-emerald-700 dark:text-emerald-400'
+                              ? 'border-emerald-600 dark:border-brand-accent text-emerald-700 dark:text-brand-accent'
                               : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
                           }`}
                         >
@@ -1166,7 +1173,7 @@
                           onClick={() => setReviewTab('audit')}
                           className={`pb-2.5 border-b-2 transition ${
                             reviewTab === 'audit'
-                              ? 'border-emerald-600 dark:border-emerald-500 text-emerald-700 dark:text-emerald-400'
+                              ? 'border-emerald-600 dark:border-brand-accent text-emerald-700 dark:text-brand-accent'
                               : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
                           }`}
                         >
@@ -1195,7 +1202,7 @@
                             <div className="flex items-center space-x-2">
                               <button
                                 onClick={handleCopyNarrative}
-                                className="px-2.5 py-1 rounded-md border border-slate-200 dark:border-[#222D29] text-[11px] font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-[#171F1C] inline-flex items-center space-x-1 transition"
+                                className="px-2.5 py-1 rounded-md border border-slate-200 dark:border-brand-700/60 text-[11px] font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-brand-800 inline-flex items-center space-x-1 transition"
                               >
                                 <Icon.Copy />
                                 <span>{copiedNarrative ? 'Copied' : 'Copy'}</span>
@@ -1203,7 +1210,7 @@
                               {state.status === 'AWAITING_APPROVAL' && (
                                 <button
                                   onClick={() => setIsEditingNarrative(!isEditingNarrative)}
-                                  className="px-2.5 py-1 rounded-md border border-emerald-200 dark:border-emerald-800/60 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 text-[11px] font-medium transition"
+                                  className="px-2.5 py-1 rounded-md border border-emerald-200 dark:border-brand-accent/40 bg-emerald-50 dark:bg-brand-800 text-emerald-700 dark:text-brand-accent text-[11px] font-medium transition"
                                 >
                                   {isEditingNarrative ? 'Done Editing' : 'Edit Draft'}
                                 </button>
@@ -1217,25 +1224,25 @@
                                 rows={7}
                                 value={editedNarrative}
                                 onChange={(e) => setEditedNarrative(e.target.value)}
-                                className="w-full p-3 rounded-lg bg-slate-50 dark:bg-[#171F1C] border border-emerald-500 text-xs text-slate-900 dark:text-slate-100 font-mono leading-relaxed focus:outline-none"
+                                className="w-full p-3 rounded-lg bg-slate-50 dark:bg-brand-900 border border-emerald-500 dark:border-brand-accent text-xs text-slate-900 dark:text-slate-100 font-mono leading-relaxed focus:outline-none"
                               />
                               <div className="flex items-center justify-between text-[11px] text-slate-400">
                                 <span>{editedNarrative.trim().split(/\s+/).filter(Boolean).length} words</span>
                                 {editedNarrative !== state.draft_note && (
-                                  <button onClick={() => setEditedNarrative(state.draft_note)} className="text-emerald-600 dark:text-emerald-400 hover:underline">
+                                  <button onClick={() => setEditedNarrative(state.draft_note)} className="text-emerald-600 dark:text-brand-accent hover:underline">
                                     Reset to AI draft
                                   </button>
                                 )}
                               </div>
                             </div>
                           ) : (
-                            <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-[#171F1C] border border-slate-200/70 dark:border-[#222D29] text-xs text-slate-800 dark:text-slate-200 leading-relaxed whitespace-pre-wrap max-h-64 overflow-y-auto">
+                            <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-brand-900 border border-slate-200/70 dark:border-brand-700/60 text-xs text-slate-800 dark:text-slate-200 leading-relaxed whitespace-pre-wrap max-h-64 overflow-y-auto">
                               {editedNarrative || state.human_edits || state.draft_note || 'No narrative generated.'}
                             </div>
                           )}
 
                           {state.verifier_notes && (
-                            <div className="p-3 rounded-lg bg-slate-50 dark:bg-[#171F1C] border-l-2 border-emerald-500 text-xs text-slate-600 dark:text-slate-300">
+                            <div className="p-3 rounded-lg bg-slate-50 dark:bg-brand-900 border-l-2 border-emerald-500 dark:border-brand-accent text-xs text-slate-600 dark:text-slate-300">
                               <span className="font-semibold text-slate-800 dark:text-slate-200">2nd-Line QA Note: </span>
                               {state.verifier_notes}
                             </div>
@@ -1260,7 +1267,7 @@
                               <p className="text-slate-800 dark:text-slate-200 leading-relaxed">{c.sentence}</p>
                               <div className="mt-1.5 flex flex-wrap items-center gap-1">
                                 {(c.cited_source_ids || []).map(cid => (
-                                  <span key={cid} className="citation-pill bg-white dark:bg-[#121816] border border-slate-200 dark:border-[#222D29] text-emerald-700 dark:text-emerald-400">
+                                  <span key={cid} className="citation-pill bg-white dark:bg-brand-950/80 border border-slate-200 dark:border-brand-700/60 text-emerald-700 dark:text-emerald-400">
                                     {cid}
                                   </span>
                                 ))}
@@ -1278,7 +1285,7 @@
                       {reviewTab === 'audit' && (
                         <div className="max-h-72 overflow-y-auto overflow-x-auto">
                           <table className="w-full text-left text-[11px] font-mono">
-                            <thead className="bg-slate-50 dark:bg-[#171F1C] border-b border-slate-200 dark:border-[#222D29] text-slate-500">
+                            <thead className="bg-slate-50 dark:bg-brand-900 border-b border-slate-200 dark:border-brand-700/60 text-slate-500">
                               <tr>
                                 <th className="p-2">#</th>
                                 <th className="p-2">Node</th>
@@ -1286,11 +1293,11 @@
                                 <th className="p-2">Time</th>
                               </tr>
                             </thead>
-                            <tbody className="divide-y divide-slate-100 dark:divide-[#1D2723]">
+                            <tbody className="divide-y divide-slate-100 dark:divide-brand-800/70">
                               {auditLog.map((entry, idx) => (
                                 <tr key={idx}>
                                   <td className="p-2 text-slate-400">{idx + 1}</td>
-                                  <td className="p-2 font-semibold text-emerald-700 dark:text-emerald-400">{entry.node}</td>
+                                  <td className="p-2 font-semibold text-emerald-700 dark:text-brand-accent">{entry.node}</td>
                                   <td className="p-2 text-slate-700 dark:text-slate-300">{entry.action}</td>
                                   <td className="p-2 text-slate-400">{entry.timestamp ? entry.timestamp.slice(11, 19) : '—'}</td>
                                 </tr>
@@ -1337,7 +1344,7 @@
                               type="text"
                               value={reviewerId}
                               onChange={(e) => setReviewerId(e.target.value)}
-                              className="w-full bg-slate-50 dark:bg-[#171F1C] border border-slate-200 dark:border-[#222D29] rounded-lg px-3 py-1.5 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600"
+                              className="w-full bg-slate-50 dark:bg-brand-900 border border-slate-200 dark:border-brand-700/60 rounded-lg px-3 py-1.5 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600 dark:focus:border-brand-accent"
                             />
                           </div>
                           <div>
@@ -1345,7 +1352,7 @@
                             <select
                               value={overrideDisposition}
                               onChange={(e) => setOverrideDisposition(e.target.value)}
-                              className="w-full bg-slate-50 dark:bg-[#171F1C] border border-slate-200 dark:border-[#222D29] rounded-lg px-3 py-1.5 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600"
+                              className="w-full bg-slate-50 dark:bg-brand-900 border border-slate-200 dark:border-brand-700/60 rounded-lg px-3 py-1.5 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600 dark:focus:border-brand-accent"
                             >
                               <option value="">Follow AI Recommendation</option>
                               <option value="FILE_SAR">FILE_SAR</option>
@@ -1363,7 +1370,7 @@
                             value={reviewerComments}
                             onChange={(e) => setReviewerComments(e.target.value)}
                             placeholder="Add sign-off rationale..."
-                            className="w-full bg-slate-50 dark:bg-[#171F1C] border border-slate-200 dark:border-[#222D29] rounded-lg px-3 py-1.5 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-emerald-600"
+                            className="w-full bg-slate-50 dark:bg-brand-900 border border-slate-200 dark:border-brand-700/60 rounded-lg px-3 py-1.5 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-emerald-600 dark:focus:border-brand-accent"
                           />
                         </div>
 
@@ -1404,7 +1411,7 @@
             </div>
           ) : !isInvestigating ? (
             <div className={`${CARD} p-12 text-center space-y-2`}>
-              <div className="mx-auto w-9 h-9 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+              <div className="mx-auto w-9 h-9 rounded-full bg-emerald-50 dark:bg-brand-blue/20 text-emerald-600 dark:text-brand-accent flex items-center justify-center">
                 <Icon.Search className="w-4 h-4" />
               </div>
               <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">No Investigation Open</h3>
@@ -1430,7 +1437,7 @@
             </div>
             <button
               onClick={onRefresh}
-              className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-[#222D29] bg-white dark:bg-[#121816] hover:bg-slate-50 dark:hover:bg-[#171F1C] text-xs font-medium text-slate-700 dark:text-slate-200 inline-flex items-center space-x-1.5 transition"
+              className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-brand-700/60 bg-white dark:bg-brand-950/80 hover:bg-slate-50 dark:hover:bg-brand-800 text-xs font-medium text-slate-700 dark:text-slate-200 inline-flex items-center space-x-1.5 transition"
             >
               <Icon.Refresh />
               <span>Refresh</span>
@@ -1465,7 +1472,7 @@
               </h3>
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs font-mono">
-                  <thead className="bg-slate-50 dark:bg-[#171F1C] border-b border-slate-200 dark:border-[#222D29] text-slate-500">
+                  <thead className="bg-slate-50 dark:bg-brand-900 border-b border-slate-200 dark:border-brand-700/60 text-slate-500">
                     <tr>
                       <th className="p-2">Actual \ Pred</th>
                       <th className="p-2 text-center">CLOSE_FP</th>
@@ -1474,7 +1481,7 @@
                       <th className="p-2 text-center">REQ_RFI</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-[#1D2723] text-slate-600 dark:text-slate-300">
+                  <tbody className="divide-y divide-slate-100 dark:divide-brand-800/70 text-slate-600 dark:text-slate-300">
                     <tr>
                       <td className="p-2 font-medium">CLOSE_FALSE_POSITIVE</td>
                       <td className="p-2 text-center bg-emerald-50 dark:bg-emerald-950/50 font-semibold text-emerald-700 dark:text-emerald-400">10</td>
@@ -1513,15 +1520,15 @@
                 Compliance Guardrails
               </h3>
               <div className="space-y-2.5 text-xs">
-                <div className="p-3 rounded-lg bg-slate-50 dark:bg-[#171F1C] border border-slate-100 dark:border-[#222D29]">
-                  <div className="font-semibold text-emerald-700 dark:text-emerald-400">1. Deterministic Claim Grounding</div>
+                <div className="p-3 rounded-lg bg-slate-50 dark:bg-brand-900 border border-slate-100 dark:border-brand-700/60">
+                  <div className="font-semibold text-emerald-700 dark:text-brand-accent">1. Deterministic Claim Grounding</div>
                   <div className="text-slate-500 dark:text-slate-400 mt-0.5">Every sentence in SAR narratives requires a verified [SRC:...] tag matching tool evidence.</div>
                 </div>
-                <div className="p-3 rounded-lg bg-slate-50 dark:bg-[#171F1C] border border-slate-100 dark:border-[#222D29]">
+                <div className="p-3 rounded-lg bg-slate-50 dark:bg-brand-900 border border-slate-100 dark:border-brand-700/60">
                   <div className="font-semibold text-slate-800 dark:text-slate-200">2. Independent Skeptic QA Auditor</div>
                   <div className="text-slate-500 dark:text-slate-400 mt-0.5">Separate verifier challenges reasoning before routing to human sign-off.</div>
                 </div>
-                <div className="p-3 rounded-lg bg-slate-50 dark:bg-[#171F1C] border border-slate-100 dark:border-[#222D29]">
+                <div className="p-3 rounded-lg bg-slate-50 dark:bg-brand-900 border border-slate-100 dark:border-brand-700/60">
                   <div className="font-semibold text-slate-800 dark:text-slate-200">3. Memo Prompt Injection Sandboxing</div>
                   <div className="text-slate-500 dark:text-slate-400 mt-0.5">Transaction memos are isolated inside untrusted XML blocks to block override attacks.</div>
                 </div>
@@ -1536,11 +1543,11 @@
               </h3>
               {typeof window.marked !== 'undefined' ? (
                 <div
-                  className="prose dark:prose-invert max-w-none text-xs text-slate-700 dark:text-slate-300 max-h-96 overflow-y-auto p-4 rounded-lg bg-slate-50 dark:bg-[#171F1C] border border-slate-200 dark:border-[#222D29]"
+                  className="prose dark:prose-invert max-w-none text-xs text-slate-700 dark:text-slate-300 max-h-96 overflow-y-auto p-4 rounded-lg bg-slate-50 dark:bg-brand-900 border border-slate-200 dark:border-brand-700/60"
                   dangerouslySetInnerHTML={{ __html: window.marked.parse(benchmarkReport) }}
                 />
               ) : (
-                <div className="p-4 rounded-lg bg-slate-50 dark:bg-[#171F1C] text-xs font-mono whitespace-pre-wrap max-h-96 overflow-y-auto border border-slate-200 dark:border-[#222D29]">
+                <div className="p-4 rounded-lg bg-slate-50 dark:bg-brand-900 text-xs font-mono whitespace-pre-wrap max-h-96 overflow-y-auto border border-slate-200 dark:border-brand-700/60">
                   {benchmarkReport}
                 </div>
               )}
